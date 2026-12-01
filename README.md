@@ -21,11 +21,21 @@ prueben cómo TORKO puede ayudarles a gestionar sus clientes y servicios.
 | 🛠️ **Orden de reparación** | Registra qué se reparó, la pieza y el precio — y envíalo por WhatsApp al cliente |
 | 💰 **Precios** | 3 niveles automáticos en soles (Económico / Intermedio / Premium-OEM) |
 
-## 📲 Cómo instalar
+## 📲 Descarga e instalación
 
-1. Descarga el APK desde Releases (próximamente)
-2. Ábrelo en tu teléfono y acepta "instalar apps de origen desconocido"
+[![Descargar APK](https://img.shields.io/badge/⬇_Descargar-APK_Prueba_Torko-FF6B1A?style=for-the-badge&labelColor=121417)](https://github.com/Pragmox-89/prueba-torko/releases/latest)
+
+> **Android 8.0+ · ~91 MB · Sin registro ni cuenta**
+
+### Cómo instalar
+1. Toca el botón naranja **⬇ Descargar** de arriba
+2. Abre el archivo en tu teléfono y acepta "instalar apps de origen desconocido"
 3. La app arranca vacía — agrega tu primer cliente y vehículo
+
+### 🎬 Video de presentación
+Mira cómo funciona TORKO Talleres:
+
+[![Ver en TikTok](https://img.shields.io/badge/Ver_en-TikTok-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@pr0gr4m3r_raz/video/7713400499579505938?lang=es)
 
 ## 🛠️ Tecnología
 
