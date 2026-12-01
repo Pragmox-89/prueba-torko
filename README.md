@@ -40,5 +40,5 @@ npx expo lint
 
 ---
 
-Desarrollado por **Pragmox** · Lima, Perú
+Desarrollado por **Pragmox Dev** · Lima, Perú
 💬 [WhatsApp](https://wa.me/51918417993) · ✉️ [Pragmox.89@gmail.com](mailto:Pragmox.89@gmail.com)
