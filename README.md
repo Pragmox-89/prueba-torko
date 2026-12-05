@@ -24,7 +24,7 @@ prueben cómo TORKO puede ayudarles a gestionar sus clientes y servicios.
 
 ## 📲 Descarga e instalación
 
-[![Descargar APK](https://img.shields.io/badge/⬇_Descargar-APK_Prueba_Torko-FF6B1A?style=for-the-badge&labelColor=121417)](https://github.com/Pragmox-89/prueba-torko/releases/latest)
+[![Descargar APK](https://img.shields.io/badge/⬇_Descargar-APK_Prueba_Torko-FF6B1A?style=for-the-badge&labelColor=121417)](https://github.com/Pragmox-89/prueba-torko/releases/latest/download/prueba-torko.apk)
 
 > **Android 8.0+ · ~91 MB · Sin registro ni cuenta**
 
