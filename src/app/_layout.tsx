@@ -1,6 +1,6 @@
-/** Root layout — fuentes, notificaciones, navegación y límite de la prueba */
+/** Root layout — fuentes, notificaciones, bienvenida y límite de la prueba */
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Stack } from 'expo-router';
 import { View, Text } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
@@ -9,6 +9,7 @@ import { AppProvider } from '../context/AppContext';
 import { SafeArea } from '../components/UI';
 import { ToastHost } from '../components/Toast';
 import { TrialExpiredScreen } from '../components/TrialExpiredScreen';
+import { WelcomeModal } from '../components/WelcomeModal';
 import { FontGate } from '../theme/fonts';
 import { useNotificationNavigation } from '../hooks/useNotificationNavigation';
 import { useTrialTimer } from '../hooks/useTrialTimer';
@@ -16,7 +17,9 @@ import { Colors, Spacing } from '../theme/colors';
 
 export default function RootLayout() {
   useNotificationNavigation();
-  const { expired } = useTrialTimer();
+  const { hydrated, expired, remainingMs } = useTrialTimer();
+  // El anuncio de bienvenida se muestra en cada apertura mientras la prueba vive.
+  const [welcomeOpen, setWelcomeOpen] = useState(true);
 
   return (
     <SafeAreaProvider>
@@ -25,6 +28,9 @@ export default function RootLayout() {
           <SafeArea style={{ flex: 1, backgroundColor: Colors.bg }}>
             {expired ? (
               <TrialExpiredScreen />
+            ) : !hydrated ? (
+              // Gate: hasta restaurar el estado de la prueba no se muestra la app real.
+              null
             ) : (
               <>
                 <StatusBar style="light" />
@@ -52,6 +58,12 @@ export default function RootLayout() {
                   <Stack.Screen name="ajustes" />
                 </Stack>
                 <ToastHost />
+                {welcomeOpen && (
+                  <WelcomeModal
+                    remainingMs={remainingMs}
+                    onDismiss={() => setWelcomeOpen(false)}
+                  />
+                )}
               </>
             )}
           </SafeArea>

@@ -46,6 +46,9 @@ export function TrialExpiredScreen() {
           style={styles.secondaryButton}
           onPress={() => openURL(MAILTO_URL)}
         />
+        <Text style={styles.fallback}>
+          WhatsApp +51 918 417 993 · Pragmox.89@gmail.com
+        </Text>
       </Card>
 
       <Text style={styles.signature}>Juan José — Pragmox Dev · Lima, Perú</Text>
@@ -95,6 +98,12 @@ const styles = StyleSheet.create({
   },
   secondaryButton: {
     marginTop: Spacing.sm,
+  },
+  fallback: {
+    ...Typography.caption,
+    color: Colors.textMuted,
+    textAlign: 'center',
+    marginTop: Spacing.md,
   },
   signature: {
     ...Typography.captionBold,
