@@ -2,7 +2,7 @@
   "expo": {
     "name": "Prueba Torko",
     "slug": "prueba-torko",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "torko",
@@ -24,7 +24,7 @@
     },
     "android": {
       "package": "com.rastreattore.pruebatorko",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "adaptiveIcon": {
         "backgroundColor": "#121417",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

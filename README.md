@@ -6,6 +6,7 @@ App de demostración para que talleres mecánicos, talleres de motos y talleres 
 prueben cómo TORKO puede ayudarles a gestionar sus clientes y servicios.
 
 > ⚠️ **MODO PRUEBA** — Esta app es una demostración. Los datos se guardan solo en tu teléfono.
+> ⏱️ **LÍMITE DE USO** — La versión de prueba funciona por **1 hora real de uso** (solo cuenta con la app abierta). Al agotarse, la app se bloquea y muestra una tarjeta para contactar a Pragmox Dev por WhatsApp o correo, ya sea para una prueba más larga o para desarrollar tu propia aplicación.
 
 ---
 
