@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1C1F26">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Prueba Torko — la app para talleres de autos, motos y bicis. Descarga el APK gratis y pruébala 1 hora con tus propios datos.">
+<title>TORKO — Tu auto no avisa, Torko sí.</title>
+<style>
+/* ============================================================
+   TOKENS — una sola fuente de verdad
+   ============================================================ */
+:root{
+  /* Paleta */
+  --carbon:#1C1F26;
+  --surface:#242830;
+  --surface2:#20242B;
+  --surface3:#2C313A;
+  --line:#363C46;
+  --line-strong:#454D59;
+  --text:#F5F6F7;
+  --muted:#9BA3AE;
+  --dim:#6E7684;
+  --accent:#FFC400;
+  --accent-text:#1C1F26;
+  --blue:#2F80ED;
+
+  /* Derivados de la misma paleta (solo alfa, sin hex nuevos) */
+  --carbon-88:rgba(28,31,38,.88);
+  --accent-12:rgba(255,196,0,.12);
+  --accent-24:rgba(255,196,0,.24);
+  --blue-12:rgba(47,128,237,.12);
+  --blue-30:rgba(47,128,237,.30);
+  --white-04:rgba(255,255,255,.04);
+  --black-40:rgba(0,0,0,.40);
+  --black-55:rgba(0,0,0,.55);
+
+  /* Tipografía */
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-display:Georgia,"Times New Roman",Times,serif;
+  --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+
+  /* Escala de espacios (base 4dp) */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;
+  --sp-6:24px;--sp-8:32px;--sp-10:40px;--sp-12:48px;--sp-16:64px;
+
+  /* Formas */
+  --r-sm:6px;--r-md:10px;--r-lg:16px;--r-xl:22px;
+
+  /* Medidas */
+  --measure:1120px;
+  --tap:48px;
+
+  /* Sombras */
+  --shadow-1:inset 0 1px 0 var(--white-04),0 8px 24px var(--black-40);
+  --shadow-2:0 18px 40px var(--black-55);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100%;
+  overflow-x:hidden;
+  background:var(--carbon);
+  color:var(--text);
+  font-family:var(--font-sans);
+  font-size:clamp(16px,.92rem + .25vw,18px);
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(880px 520px at 82% -10%,rgba(255,196,0,.10),transparent 62%),
+    radial-gradient(680px 460px at 2% 6%,rgba(47,128,237,.09),transparent 66%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 44px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 44px);
+}
+body > *{position:relative;z-index:1}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:var(--r-sm)}
+.wrap{width:min(100% - 32px,var(--measure));margin-inline:auto}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+/* ============================================================
+   PIEZAS COMPARTIDAS
+   ============================================================ */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:var(--sp-2);
+  font-family:var(--font-mono);font-size:.78rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--muted);
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);flex:none}
+
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
+  min-height:var(--tap);padding:14px 24px;border-radius:var(--r-md);
+  font-family:var(--font-mono);font-size:.92rem;font-weight:700;
+  letter-spacing:.10em;text-transform:uppercase;
+  border:1px solid transparent;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,
+             border-color .18s ease,color .18s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn--primary{
+  background:var(--accent);color:var(--accent-text);border-color:var(--accent);
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+}
+.btn--primary:hover{box-shadow:0 16px 32px rgba(0,0,0,.45);transform:translateY(-2px)}
+.btn--primary::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;
+  border:2px solid var(--accent);opacity:0;pointer-events:none;
+  animation:halo 3.2s ease-out infinite;
+}
+.btn--ghost{background:transparent;color:var(--text);border-color:var(--line-strong)}
+.btn--ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.btn--ghost .icon{flex:none;width:18px;height:18px}
+.btn .arrow{font-family:var(--font-sans);letter-spacing:0}
+
+@keyframes halo{
+  0%{transform:scale(1);opacity:.45}
+  70%{transform:scale(1.07);opacity:0}
+  100%{transform:scale(1.07);opacity:0}
+}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes breath{
+  0%,100%{transform:scale(.94);opacity:.70}
+  50%{transform:scale(1.04);opacity:1}
+}
+
+/* ============================================================
+   ENCABEZADO
+   ============================================================ */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:var(--carbon-88);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar__inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:var(--sp-4);min-height:60px;
+}
+.brand{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px}
+.brand__gear{width:22px;height:22px;flex:none;fill:var(--accent);animation:spin 14s linear infinite}
+.brand__name{
+  font-family:var(--font-mono);font-weight:700;font-size:1.05rem;
+  letter-spacing:.30em;text-transform:uppercase;
+}
+.topbar__meta{
+  display:inline-flex;align-items:center;gap:var(--sp-2);
+  font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);text-align:right;
+}
+.topbar__meta svg{width:15px;height:15px;flex:none;stroke:var(--accent);fill:none;stroke-width:1.7}
+
+/* ============================================================
+   BLOQUE PRINCIPAL
+   ============================================================ */
+.hero{padding:var(--sp-12) 0 var(--sp-16)}
+.hero__grid{display:grid;gap:var(--sp-10);align-items:center}
+@media (min-width:920px){
+  .hero__grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:var(--sp-16)}
+}
+.wordmark{
+  font-family:var(--font-mono);font-weight:700;
+  font-size:clamp(3.1rem,15.5vw,7.2rem);
+  line-height:.94;letter-spacing:.13em;text-transform:uppercase;
+  margin:var(--sp-5) 0 var(--sp-5);
+}
+.wordmark::after{
+  content:"";display:block;width:clamp(76px,26vw,128px);height:4px;
+  background:var(--accent);margin-top:var(--sp-4);
+}
+.hero__lead{
+  font-family:var(--font-display);
+  font-size:clamp(1.45rem,5.4vw,2.5rem);
+  line-height:1.2;letter-spacing:.005em;color:var(--accent);
+  max-width:17ch;
+}
+.hero__desc{
+  margin-top:var(--sp-5);color:var(--muted);max-width:46ch;
+  font-size:clamp(1rem,.95rem + .3vw,1.12rem);
+}
+.hero__actions{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-8)}
+
+/* Escena del engranaje */
+.stage{
+  position:relative;display:grid;place-items:center;
+  min-height:clamp(210px,54vw,340px);order:-1;
+}
+@media (min-width:920px){.stage{order:0;min-height:430px}}
+.stage__glow{
+  position:absolute;width:76%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,196,0,.22),rgba(255,196,0,.05) 46%,transparent 70%);
+  animation:breath 6.5s ease-in-out infinite;
+}
+.stage__ring{
+  position:absolute;width:86%;aspect-ratio:1;border-radius:50%;
+  border:1px dashed var(--dim);animation:spin 54s linear infinite;
+}
+.gear{width:clamp(178px,56vw,296px);height:auto;overflow:visible}
+.gear__metal{fill:var(--accent)}
+.gear__void{fill:var(--carbon)}
+.gear--main{animation:spin 19s linear infinite;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}
+.gear--sat{
+  position:absolute;right:2%;bottom:4%;
+  width:clamp(82px,24vw,128px);
+  animation:spin 12s linear infinite reverse;
+}
+.gear--sat .gear__metal{fill:var(--line-strong)}
+.gear--sat .gear__void{fill:var(--carbon)}
+
+/* ============================================================
+   SECCIONES
+   ============================================================ */
+.section{padding:var(--sp-16) 0}
+.section__head{display:flex;flex-direction:column;gap:var(--sp-3);margin-bottom:var(--sp-8)}
+.section__title{
+  font-size:clamp(1.55rem,4.4vw,2.35rem);
+  letter-spacing:.05em;text-transform:uppercase;font-weight:700;max-width:22ch;
+}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+/* Rejilla de funciones */
+.features__grid{display:grid;gap:var(--sp-4);grid-template-columns:1fr}
+@media (min-width:620px){.features__grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:980px){.features__grid{grid-template-columns:repeat(3,1fr)}}
+.card{
+  position:relative;overflow:hidden;
+  padding:var(--sp-6);
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  background:linear-gradient(180deg,var(--surface),var(--surface2));
+  box-shadow:var(--shadow-1);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),rgba(255,196,0,0));
+  transform:scaleX(.16);transform-origin:left center;
+  transition:transform .28s ease;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:var(--shadow-2)}
+.card:hover::before{transform:scaleX(1)}
+.card__top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-5)}
+.card__icon{
+  width:46px;height:46px;flex:none;display:grid;place-items:center;
+  border-radius:var(--r-md);background:var(--accent-12);border:1px solid var(--accent-24);
+  color:var(--accent);
+}
+.card__icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card__num{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.2em;color:var(--muted)}
+.card__text{color:var(--text);font-size:1.03rem;line-height:1.5}
+
+/* Bloque destacado */
+.highlight{
+  position:relative;overflow:hidden;
+  padding:clamp(28px,6vw,56px);
+  border:1px solid var(--accent-24);border-radius:var(--r-xl);
+  background:linear-gradient(135deg,rgba(255,196,0,.10),rgba(36,40,48,.92) 44%,rgba(47,128,237,.08));
+  box-shadow:var(--shadow-2);
+}
+.highlight::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:8px;
+  background:repeating-linear-gradient(135deg,var(--accent) 0 12px,var(--carbon) 12px 24px);
+}
+.highlight__text{
+  font-family:var(--font-display);
+  font-size:clamp(1.35rem,4.2vw,2.3rem);line-height:1.28;max-width:26ch;
+}
+.highlight__text strong{color:var(--accent);font-weight:700}
+
+/* Pasos */
+.steps{display:grid;gap:var(--sp-4)}
+@media (min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{
+  position:relative;padding:var(--sp-6);
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  background:var(--surface2);
+  transition:border-color .2s ease,transform .2s ease;
+}
+.step:hover{border-color:var(--line-strong);background:var(--surface3);transform:translateY(-3px)}
+.step__num{
+  font-family:var(--font-mono);font-weight:700;
+  font-size:clamp(2.1rem,8vw,2.9rem);line-height:1;
+  color:var(--accent);letter-spacing:.06em;
+}
+.step__text{margin-top:var(--sp-4);font-size:1.05rem;line-height:1.45;color:var(--text)}
+.step__bar{
+  position:absolute;left:var(--sp-6);right:var(--sp-6);bottom:0;height:2px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left center;
+  transition:transform .3s ease;
+}
+.step:hover .step__bar{transform:scaleX(1)}
+
+/* Aviso de 1 hora */
+.notice{
+  position:relative;overflow:hidden;
+  padding:clamp(28px,5vw,44px);
+  border:1px solid var(--line-strong);border-radius:var(--r-xl);
+  background:var(--surface);
+}
+.notice__stripe{
+  position:absolute;top:0;left:0;right:0;height:10px;
+  background:repeating-linear-gradient(135deg,var(--accent) 0 14px,var(--carbon) 14px 28px);
+}
+.notice__badge{
+  display:inline-flex;align-items:baseline;gap:var(--sp-2);
+  font-family:var(--font-mono);font-weight:700;
+  font-size:clamp(1.35rem,5vw,2rem);letter-spacing:.08em;color:var(--accent);
+}
+.notice__badge span{font-size:.6em;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.notice__text{margin-top:var(--sp-4);color:var(--muted);max-width:62ch}
+.notice__text b{color:var(--text);font-weight:600}
+
+/* Video */
+.video{
+  display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-5);
+  padding:var(--sp-10) 0;
+}
+@media (min-width:760px){
+  .video{flex-direction:row;align-items:center;justify-content:space-between}
+  .video .btn{flex:none}
+}
+.video__copy{max-width:40ch;color:var(--muted)}
+.video__copy strong{display:block;color:var(--text);font-size:1.12rem;margin-bottom:var(--sp-2)}
+.video__btn{border-color:var(--blue-30);color:var(--text)}
+.video__btn:hover{border-color:var(--blue);color:var(--text);background:var(--blue-12)}
+.video__btn .icon{color:var(--blue)}
+.video__actions{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-3)}
+.video__alt{
+  font-size:var(--fs-small);color:var(--dim);text-decoration:none;
+  border-bottom:1px solid var(--line-strong);padding-bottom:2px;
+  transition:color var(--dur) var(--ease),border-color var(--dur) var(--ease);
+}
+.video__alt:hover{color:var(--text);border-color:var(--accent)}
+@media (min-width:760px){
+  .video__actions{flex-direction:row;align-items:center;gap:var(--sp-5)}
+}
+
+/* Pie */
+.footer{
+  border-top:1px solid var(--line);
+  background:linear-gradient(180deg,var(--surface2),var(--carbon));
+  padding:var(--sp-12) 0 var(--sp-16);
+  margin-top:var(--sp-8);
+}
+.footer__grid{display:grid;gap:var(--sp-8)}
+@media (min-width:760px){.footer__grid{grid-template-columns:1.15fr 1fr}}
+.footer__name{
+  font-family:var(--font-mono);font-size:1.25rem;font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;
+}
+.footer__role{margin-top:var(--sp-2);color:var(--muted);font-size:1rem}
+.footer__place{margin-top:var(--sp-4);color:var(--muted);font-size:.95rem}
+.contact{display:grid;gap:var(--sp-3)}
+.contact__row{
+  display:flex;align-items:center;gap:var(--sp-3);
+  font-family:var(--font-mono);font-size:.95rem;color:var(--text);
+}
+.contact__row svg{width:18px;height:18px;flex:none;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.contact__row a{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid var(--line-strong);padding-bottom:2px}
+.contact__row a:hover{color:var(--accent);border-color:var(--accent)}
+.footer__note{
+  margin-top:var(--sp-8);padding-top:var(--sp-4);border-top:1px solid var(--line);
+  color:var(--muted);font-family:var(--font-mono);font-size:.76rem;letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+/* ============================================================
+   REVELADO AL SCROLL (progresivo: sin JS = contenido visible)
+   ============================================================ */
+.js .reveal{
+  opacity:0;transform:translateY(20px);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.22,.72,.25,1);
+  transition-delay:var(--d,0ms);
+}
+.js .reveal.is-visible{opacity:1;transform:none}
+.js.reveal-fallback .reveal{opacity:1;transform:none}
+
+/* ============================================================
+   MOVIMIENTO REDUCIDO
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .js .reveal{opacity:1 !important;transform:none !important}
+}
+
+/* ============================================================
+   IMPRESIÓN
+   ============================================================ */
+@media print{
+  :root{
+    --carbon:#FFFFFF;--surface:#FFFFFF;--surface2:#FFFFFF;--surface3:#FFFFFF;
+    --line:#B9C0C9;--line-strong:#8A939F;
+    --text:#1C1F26;--muted:#333A45;--dim:#333A45;--accent:#1C1F26;
+  }
+  html,body{background:#fff !important;color:#1C1F26 !important}
+  body::before{display:none}
+  *{animation:none !important;transition:none !important}
+  .js .reveal{opacity:1 !important;transform:none !important}
+  .topbar{position:static;backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;border-bottom:1px solid #B9C0C9}
+  .card,.step,.notice,.highlight{break-inside:avoid;box-shadow:none;background:#fff !important;border-color:#B9C0C9 !important}
+  .card::before,.step__bar,.highlight::before,.notice__stripe{display:none}
+  .btn{background:#fff !important;color:#1C1F26 !important;border:1px solid #1C1F26 !important;box-shadow:none !important}
+  .btn--primary::after{display:none}
+  .stage__glow,.stage__ring{display:none}
+  .gear--main,.gear--sat,.brand__gear{animation:none !important}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;word-break:break-all}
+  .section{padding:var(--sp-8) 0}
+}
+</style>
+<script>
+/* Guardia: si el script principal no arranca, el contenido se muestra igual. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  root.classList.add('js');
+  window.setTimeout(function () {
+    if (!window.__torkoRevealReady) { root.classList.add('reveal-fallback'); }
+  }, 1500);
+}());
+</script>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ================= ENCABEZADO ================= -->
+  <header class="topbar" id="top">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#top" aria-label="Torko, ir al inicio">
+        <svg class="brand__gear" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <g>
+            <rect x="88" y="4" width="24" height="44" rx="3"/>
+            <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(45 100 100)"/>
+            <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(90 100 100)"/>
+            <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(135 100 100)"/>
+            <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(180 100 100)"/>
+            <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(225 100 100)"/>
+            <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(270 100 100)"/>
+            <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(315 100 100)"/>
+            <circle cx="100" cy="100" r="62"/>
+          </g>
+        </svg>
+        <span class="brand__name">Torko</span>
+      </a>
+      <p class="topbar__meta">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/>
+          <circle cx="12" cy="10" r="2.6"/>
+        </svg>
+        <span>San Juan de Lurigancho</span>
+      </p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= BLOQUE PRINCIPAL ================= -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy reveal" style="--d:40ms">
+          <p class="eyebrow">Prueba Torko</p>
+          <h1 class="wordmark">Torko</h1>
+          <p class="hero__lead">Tu auto no avisa, Torko sí.</p>
+          <p class="hero__desc">Prueba Torko — la app para talleres de autos, motos y bicis</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary"
+               href="https://github.com/Pragmox-89/prueba-torko/releases/latest/download/prueba-torko.apk"
+               aria-label="Descargar la app gratis — Torko para Android">
+              Descargar la app gratis <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn--ghost"
+               href="https://www.tiktok.com/@pr0gr4m3r_raz/video/7714184359036620050"
+               aria-label="Ver video de 1 minuto de Torko en TikTok">
+              Ver video de 1 minuto
+            </a>
+          </div>
+        </div>
+
+        <div class="stage reveal" style="--d:120ms" aria-hidden="true">
+          <div class="stage__glow"></div>
+          <div class="stage__ring"></div>
+          <svg class="gear gear--main" viewBox="0 0 200 200" focusable="false">
+            <g class="gear__metal">
+              <rect x="88" y="4" width="24" height="44" rx="3"/>
+              <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(45 100 100)"/>
+              <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(90 100 100)"/>
+              <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(135 100 100)"/>
+              <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(180 100 100)"/>
+              <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(225 100 100)"/>
+              <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(270 100 100)"/>
+              <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(315 100 100)"/>
+              <circle cx="100" cy="100" r="62"/>
+            </g>
+            <circle class="gear__void" cx="100" cy="100" r="44"/>
+            <g class="gear__metal">
+              <rect x="93" y="52" width="14" height="48" rx="4"/>
+              <rect x="93" y="52" width="14" height="48" rx="4" transform="rotate(90 100 100)"/>
+              <rect x="93" y="52" width="14" height="48" rx="4" transform="rotate(180 100 100)"/>
+              <rect x="93" y="52" width="14" height="48" rx="4" transform="rotate(270 100 100)"/>
+              <circle cx="100" cy="100" r="15"/>
+            </g>
+            <circle class="gear__void" cx="100" cy="100" r="5"/>
+          </svg>
+          <svg class="gear gear--sat" viewBox="0 0 200 200" focusable="false">
+            <g class="gear__metal">
+              <rect x="88" y="4" width="24" height="44" rx="3"/>
+              <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(45 100 100)"/>
+              <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(90 100 100)"/>
+              <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(135 100 100)"/>
+              <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(180 100 100)"/>
+              <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(225 100 100)"/>
+              <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(270 100 100)"/>
+              <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(315 100 100)"/>
+              <circle cx="100" cy="100" r="62"/>
+            </g>
+            <circle class="gear__void" cx="100" cy="100" r="42"/>
+            <circle class="gear__metal" cx="100" cy="100" r="16"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FUNCIONES ================= -->
+    <section class="section" id="funciones">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <p class="eyebrow">Funciones</p>
+          <h2 class="section__title">Clientes, vehículos y órdenes de reparación</h2>
+        </div>
+
+        <div class="features__grid">
+          <article class="card reveal" style="--d:0ms">
+            <div class="card__top">
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <circle cx="10.5" cy="10.5" r="6.5"/>
+                  <path d="M15.4 15.4 20 20"/>
+                  <path d="M8 8h5M8 11h5M8 14h3"/>
+                </svg>
+              </span>
+              <span class="card__num">01</span>
+            </div>
+            <p class="card__text">Lista de clientes con búsqueda</p>
+          </article>
+
+          <article class="card reveal" style="--d:60ms">
+            <div class="card__top">
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M3 13.5 4.8 8.6A2 2 0 0 1 6.7 7.4h10.6a2 2 0 0 1 1.9 1.2L21 13.5"/>
+                  <path d="M3 13.5h18v4.2H3z"/>
+                  <path d="M6.4 17.7v1.8M17.6 17.7v1.8"/>
+                </svg>
+              </span>
+              <span class="card__num">02</span>
+            </div>
+            <p class="card__text">Vehículos con foto de referencia</p>
+          </article>
+
+          <article class="card reveal" style="--d:120ms">
+            <div class="card__top">
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M14.8 3.6a4.6 4.6 0 0 0-6 5.7L3.9 14.2a1.9 1.9 0 0 0 2.7 2.7l4.9-4.9a4.6 4.6 0 0 0 5.7-6l-2.7 2.7-2.4-2.4 2.7-2.7z"/>
+                </svg>
+              </span>
+              <span class="card__num">03</span>
+            </div>
+            <p class="card__text">Órdenes de reparación con qué se reparó, pieza y precio en soles</p>
+          </article>
+
+          <article class="card reveal" style="--d:0ms">
+            <div class="card__top">
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M6.6 3.6h3l1.4 3.6-2 1.4a10 10 0 0 0 5.4 5.4l1.4-2 3.6 1.4v3a2 2 0 0 1-2.2 2A16.2 16.2 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/>
+                </svg>
+              </span>
+              <span class="card__num">04</span>
+            </div>
+            <p class="card__text">Resumen de reparación por WhatsApp y llamada directa</p>
+          </article>
+
+          <article class="card reveal" style="--d:60ms">
+            <div class="card__top">
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <circle cx="12" cy="12" r="8.2"/>
+                  <path d="M12 7.2V12l3.2 2.1"/>
+                  <path d="M4.2 7.6A8.2 8.2 0 0 1 19.8 7.6"/>
+                </svg>
+              </span>
+              <span class="card__num">05</span>
+            </div>
+            <p class="card__text">Historial de servicios por vehículo con avisos de mantenimiento por km y meses</p>
+          </article>
+
+          <article class="card reveal" style="--d:120ms">
+            <div class="card__top">
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M4 12.4V5a1 1 0 0 1 1-1h7.4L20 11.6 12.4 19 4 12.4z"/>
+                  <circle cx="8.3" cy="8.3" r="1.4"/>
+                </svg>
+              </span>
+              <span class="card__num">06</span>
+            </div>
+            <p class="card__text">Precios de repuestos en 3 niveles (Económico, Intermedio, Premium-OEM)</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DATO DESTACADO ================= -->
+    <section class="section" id="dato">
+      <div class="wrap">
+        <div class="highlight reveal">
+          <p class="eyebrow" style="margin-bottom:var(--sp-5)">Dato destacado</p>
+          <p class="highlight__text">Todo se guarda en tu teléfono. <strong>Sin registro, sin cuenta, sin servidor.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PASOS ================= -->
+    <section class="section" id="pasos">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <p class="eyebrow">Pasos</p>
+          <h2 class="section__title">Descarga, instala y prueba</h2>
+        </div>
+        <div class="steps">
+          <article class="step reveal" style="--d:0ms">
+            <p class="step__num">1</p>
+            <p class="step__text">Descarga el APK gratis</p>
+            <span class="step__bar" aria-hidden="true"></span>
+          </article>
+          <article class="step reveal" style="--d:80ms">
+            <p class="step__num">2</p>
+            <p class="step__text">Instálalo en tu Android</p>
+            <span class="step__bar" aria-hidden="true"></span>
+          </article>
+          <article class="step reveal" style="--d:160ms">
+            <p class="step__num">3</p>
+            <p class="step__text">Pruébala 1 hora con tus propios datos</p>
+            <span class="step__bar" aria-hidden="true"></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AVISO ================= -->
+    <section class="section" id="aviso">
+      <div class="wrap">
+        <div class="notice reveal">
+          <span class="notice__stripe" aria-hidden="true"></span>
+          <p class="notice__badge">1 hora <span>límite de uso</span></p>
+          <p class="notice__text">
+            <b>Límite real de 1 hora de uso (solo con la app abierta).</b>
+            Al terminar se bloquea y puedes pedir una prueba más larga o una app a tu medida.
+            Sin costo ni compromiso.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIDEO ================= -->
+    <section class="section" id="video">
+      <div class="wrap video reveal">
+        <div class="video__copy">
+          <strong>¿La quieres ver funcionando?</strong>
+          <span>Mira el video de 1 minuto de Torko en TikTok.</span>
+        </div>
+        <div class="video__actions">
+          <a class="btn btn--ghost video__btn"
+             href="https://www.tiktok.com/@pr0gr4m3r_raz/video/7714184359036620050"
+             aria-label="Ver video de 1 minuto de Torko en TikTok">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M8 5.4v13.2L19.2 12z" fill="currentColor" stroke="none"/>
+            </svg>
+            Ver video de 1 minuto
+          </a>
+          <a class="video__alt"
+             href="https://www.tiktok.com/@pr0gr4m3r_raz/video/7713400499579505938?lang=es"
+             aria-label="Ver el video anterior de Torko en TikTok">
+            Ver otro video
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= PIE ================= -->
+  <footer class="footer" id="contacto">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__name">Torko</p>
+          <p class="footer__role">Juan José — Pragmox Dev</p>
+          <p class="footer__place">San Juan de Lurigancho · Lima, Perú</p>
+        </div>
+        <div class="contact">
+          <p class="contact__row">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6.6 3.6h3l1.4 3.6-2 1.4a10 10 0 0 0 5.4 5.4l1.4-2 3.6 1.4v3a2 2 0 0 1-2.2 2A16.2 16.2 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/>
+            </svg>
+            <span>WhatsApp</span>
+            <a href="tel:+51918417993" aria-label="Llamar al +51 918 417 993">+51 918 417 993</a>
+          </p>
+          <p class="contact__row">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="5.5" width="18" height="13" rx="2"/>
+              <path d="m4 7 8 6 8-6"/>
+            </svg>
+            <a href="mailto:Pragmox.89@gmail.com">Pragmox.89@gmail.com</a>
+          </p>
+        </div>
+      </div>
+      <p class="footer__note">Prueba Torko — la app para talleres de autos, motos y bicis</p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+/* Revelado progresivo al hacer scroll. Una responsabilidad por función. */
+(function () {
+  'use strict';
+
+  function revealAll() {
+    var nodes = document.querySelectorAll('.reveal');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.add('is-visible');
+    }
+  }
+
+  function initScrollReveal() {
+    var nodes = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      revealAll();
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          entries[i].target.classList.add('is-visible');
+          observer.unobserve(entries[i].target);
+        }
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    for (var j = 0; j < nodes.length; j++) {
+      observer.observe(nodes[j]);
+    }
+  }
+
+  function init() {
+    window.__torkoRevealReady = true;
+    try {
+      initScrollReveal();
+    } catch (error) {
+      revealAll();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+}());
+</script>
+
+</body>
+</html>
