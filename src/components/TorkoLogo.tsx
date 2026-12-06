@@ -1,4 +1,4 @@
-/** Logo TORKO — engranaje naranja en movimiento */
+/** Logo TORKO — engranaje amarillo en movimiento */
 
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Text, TouchableOpacity } from 'react-native';

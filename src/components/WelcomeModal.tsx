@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     zIndex: 9998, // debajo de TrialExpiredScreen (9999)
     flex: 1,
-    backgroundColor: 'rgba(18, 20, 23, 0.96)', // Colors.bg #121417 con alpha
+    backgroundColor: 'rgba(28, 31, 38, 0.97)', // Colors.bg #1C1F26 con alpha
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: Spacing.lg,

@@ -51,7 +51,7 @@ export function useConfirm() {
       <View
         style={{
           flex: 1,
-          backgroundColor: 'rgba(0,0,0,0.65)',
+          backgroundColor: Colors.overlay,
           alignItems: 'center',
           justifyContent: 'center',
           padding: Spacing.lg,

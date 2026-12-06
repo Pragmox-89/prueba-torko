@@ -1,41 +1,41 @@
 export { Typography, Fonts } from './typography';
 
 /**
- * Paleta oficial Torko
- * Fondo #121417 · Superficies #1E2227 · Acento naranja #FF6B1A
+ * Paleta oficial Torko — "Safety Yellow" (estilo parque industrial)
+ * Fondo carbón #1C1F26 · Superficies #242830 · Acento amarillo seguridad #FFC400 · Secundario azul acero #2F80ED
  */
 export const Colors = {
-  // Base oscuro
-  bg: '#121417',
-  surface: '#1E2227',
-  surface2: '#1A1D22',
-  surface3: '#262B31',
-  line: '#2E343B',
-  lineStrong: '#3A414A',
+  // Base carbón
+  bg: '#1C1F26',
+  surface: '#242830',
+  surface2: '#20242B',
+  surface3: '#2C313A',
+  line: '#363C46',
+  lineStrong: '#454D59',
 
   // Texto
-  text: '#F2F2F2',
-  textMuted: '#9AA0A6',
-  textDim: '#6B7076',
+  text: '#F5F6F7',
+  textMuted: '#9BA3AE',
+  textDim: '#6E7684',
 
-  // Acento naranja Torko
-  accent: '#FF6B1A',
-  accentText: '#121417',
-  accentSoft: '#FF6B1A22',
-  accentGlow: '#FF6B1A33',
+  // Acento amarillo seguridad
+  accent: '#FFC400',
+  accentText: '#1C1F26',
+  accentSoft: '#FFC40022',
+  accentGlow: '#FFC40033',
 
   // Estados de repuestos
   ok: '#2ECC71',        // al día
   okSoft: '#2ECC7122',
-  warn: '#FFD600',      // próximo a cambiar
-  warnSoft: '#FFD60022',
+  warn: '#FF9100',      // próximo a cambiar (naranja señal, distinto del acento amarillo)
+  warnSoft: '#FF910022',
   danger: '#E53935',    // vencido
   dangerSoft: '#E5393522',
-  info: '#5B9BD5',
-  infoSoft: '#5B9BD522',
+  info: '#2F80ED',      // azul acero (secundario)
+  infoSoft: '#2F80ED22',
 
   // Overlay
-  overlay: 'rgba(18,20,23,0.9)',
+  overlay: 'rgba(28,31,38,0.9)',
 };
 
 export const Spacing = {
@@ -62,7 +62,7 @@ export const Shadows = {
     elevation: 10,
   },
   glow: {
-    shadowColor: '#FF6B1A',
+    shadowColor: '#FFC400',
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0.5,
     shadowRadius: 12,

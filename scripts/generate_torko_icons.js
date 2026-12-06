@@ -2,9 +2,9 @@
  * Generador de íconos Torko — puro Node (sin dependencias).
  *
  * Diseño (por indicación del usuario):
- *  - Fondo cuadrado #121417
- *  - Engranaje sólido de 8 dientes #FF6B1A, ~60% del ancho del ícono
- *  - Letra T mayúscula, gruesa, recta, #121417, ~50% del tamaño del engranaje
+ *  - Fondo cuadrado #1C1F26
+ *  - Engranaje sólido de 8 dientes #FFC400, ~60% del ancho del ícono
+ *  - Letra T mayúscula, gruesa, recta, #1C1F26, ~50% del tamaño del engranaje
  *  - Sin sombras, degradados ni brillos
  *
  * Genera: icon.png, android-icon-foreground.png, android-icon-background.png,
@@ -18,8 +18,8 @@ const zlib = require('zlib');
 const ASSETS = path.join(__dirname, '..', 'assets', 'images');
 
 // ─── Parámetros del diseño ──────────────────────────────────────────────────
-const BG = [18, 20, 23];        // #121417
-const ORANGE = [255, 107, 26];  // #FF6B1A
+const BG = [28, 31, 38];       // #1C1F26
+const ACCENT = [255, 196, 0];  // #FFC400
 const WHITE = [255, 255, 255];
 
 const GEAR_RATIO = 0.60;        // engranaje = 60% del ancho
@@ -69,7 +69,7 @@ function insideT(px, py, size) {
 }
 
 // ─── Render con anti-aliasing (2×2 submuestras por píxel final) ─────────────
-function render(size, { bgColor = null, gearColor = ORANGE, tColor = BG }) {
+function render(size, { bgColor = null, gearColor = ACCENT, tColor = BG }) {
   const buf = Buffer.alloc(size * size * 4);
 
   for (let y = 0; y < size; y++) {
@@ -168,7 +168,7 @@ write('android-icon-background.png', 1024, { bgColor: BG, gearColor: BG, tColor:
 // Ícono monocromo (Android 13+ themed icons)
 write('android-icon-monochrome.png', 1024, { bgColor: null, gearColor: WHITE, tColor: WHITE });
 
-// Splash (transparente, se coloca sobre fondo #121417)
+// Splash (transparente, se coloca sobre fondo #1C1F26)
 write('splash-icon.png', 512, { bgColor: null });
 
 // Favicon web
@@ -190,16 +190,16 @@ function buildSVG() {
   let teeth = '';
   for (let i = 0; i < TEETH; i++) {
     const angle = i * (360 / TEETH);
-    teeth += `    <rect x="${(c - toothW / 2).toFixed(2)}" y="${(c - rOut).toFixed(2)}" width="${toothW.toFixed(2)}" height="${toothH.toFixed(2)}" fill="#FF6B1A" transform="rotate(${angle} ${c} ${c})"/>\n`;
+    teeth += `    <rect x="${(c - toothW / 2).toFixed(2)}" y="${(c - rOut).toFixed(2)}" width="${toothW.toFixed(2)}" height="${toothH.toFixed(2)}" fill="#FFC400" transform="rotate(${angle} ${c} ${c})"/>\n`;
   }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">
   <title>Torko — logo</title>
-  <rect width="${S}" height="${S}" fill="#121417"/>
+  <rect width="${S}" height="${S}" fill="#1C1F26"/>
   <g>
-${teeth}    <circle cx="${c}" cy="${c}" r="${rIn.toFixed(2)}" fill="#FF6B1A"/>
+${teeth}    <circle cx="${c}" cy="${c}" r="${rIn.toFixed(2)}" fill="#FFC400"/>
   </g>
-  <g fill="#121417">
+  <g fill="#1C1F26">
     <rect x="${(c - tH / 2).toFixed(2)}" y="${(c - tH / 2).toFixed(2)}" width="${tH.toFixed(2)}" height="${barH.toFixed(2)}"/>
     <rect x="${(c - stemW / 2).toFixed(2)}" y="${(c - tH / 2).toFixed(2)}" width="${stemW.toFixed(2)}" height="${tH.toFixed(2)}"/>
   </g>
