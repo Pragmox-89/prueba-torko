@@ -1,3 +1,7 @@
+<div align="center">
+
+<img src="./assets/images/social-preview.png" alt="TORKO — Tu auto no avisa, Torko sí." width="100%" />
+
 # ⚙️ Prueba Torko
 
 **Tu auto no avisa, Torko sí. — Versión de prueba para talleres**
