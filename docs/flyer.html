@@ -222,7 +222,8 @@ svg{display:block}
 .gear__metal{fill:var(--accent)}
 .gear__void{fill:var(--carbon)}
 .stage__gear-gif,.gear--main{filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}
-.gear--main{display:none}
+.gear--main,.stage__animation-opt-in{display:none}
+.stage__animation-opt-in{margin-top:var(--sp-3)}
 .gear--sat{
   position:absolute;right:2%;bottom:4%;
   width:clamp(82px,24vw,128px);
@@ -411,6 +412,10 @@ svg{display:block}
   .js .reveal{opacity:1 !important;transform:none !important}
   .stage__gear-gif{display:none}
   .gear--main{display:block;animation:none !important}
+  .stage__animation-opt-in{display:inline-flex}
+  html[data-animacion="1"] .stage__gear-gif{display:block}
+  html[data-animacion="1"] .gear--main{display:none}
+  html[data-animacion="1"] .stage__animation-opt-in{display:none}
 }
 
 /* ============================================================
@@ -432,8 +437,9 @@ svg{display:block}
   .btn{background:#fff !important;color:#1C1F26 !important;border:1px solid #1C1F26 !important;box-shadow:none !important}
   .btn--primary::after{display:none}
   .stage__glow,.stage__ring{display:none}
-  .stage__gear-gif{display:none}
-  .gear--main{display:block}
+  .stage__gear-gif{display:none !important}
+  .gear--main{display:block !important}
+  .stage__animation-opt-in{display:none !important}
   .gear--main,.gear--sat,.brand__gear{animation:none !important}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;word-break:break-all}
   .section{padding:var(--sp-8) 0}
@@ -508,11 +514,11 @@ svg{display:block}
           </div>
         </div>
 
-        <div class="stage reveal" style="--d:120ms" aria-hidden="true">
+        <div class="stage reveal" style="--d:120ms">
           <div class="stage__glow"></div>
           <div class="stage__ring"></div>
           <img class="stage__gear-gif" src="./email-gear.gif" width="400" height="400" alt="">
-          <svg class="gear gear--main" viewBox="0 0 200 200" focusable="false">
+          <svg class="gear gear--main" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
             <g class="gear__metal">
               <rect x="88" y="4" width="24" height="44" rx="3"/>
               <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(45 100 100)"/>
@@ -534,7 +540,8 @@ svg{display:block}
             </g>
             <circle class="gear__void" cx="100" cy="100" r="5"/>
           </svg>
-          <svg class="gear gear--sat" viewBox="0 0 200 200" focusable="false">
+          <button class="btn btn--ghost stage__animation-opt-in" type="button">Activar animación</button>
+          <svg class="gear gear--sat" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
             <g class="gear__metal">
               <rect x="88" y="4" width="24" height="44" rx="3"/>
               <rect x="88" y="4" width="24" height="44" rx="3" transform="rotate(45 100 100)"/>
@@ -786,6 +793,22 @@ svg{display:block}
     }
   }
 
+  function initAnimationOptIn() {
+    var root = document.documentElement;
+    var button = document.querySelector('.stage__animation-opt-in');
+
+    function enableAnimation() {
+      root.setAttribute('data-animacion', '1');
+    }
+
+    if (new URLSearchParams(window.location.search).get('animacion') === '1') {
+      enableAnimation();
+    }
+    if (button) {
+      button.addEventListener('click', enableAnimation);
+    }
+  }
+
   function init() {
     window.__torkoRevealReady = true;
     try {
@@ -793,6 +816,7 @@ svg{display:block}
     } catch (error) {
       revealAll();
     }
+    initAnimationOptIn();
   }
 
   if (document.readyState === 'loading') {
