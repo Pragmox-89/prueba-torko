@@ -10,6 +10,14 @@
 <style>
 /* ============================================================
    TOKENS — una sola fuente de verdad
+
+   ENLACES (fuente unica: repetir el literal igual en cada uso)
+     APK ....... https://github.com/Pragmox-89/prueba-torko/releases/latest/download/prueba-torko.apk
+     TikTok 1 ... https://www.tiktok.com/@pr0gr4m3r_raz/video/7714184359036620050
+     TikTok 2 ... https://www.tiktok.com/@pr0gr4m3r_raz/video/7713400499579505938?lang=es
+     WhatsApp ... https://wa.me/51918417993
+     Llamada ... tel:+51918417993
+     Correo .... mailto:Pragmox.89@gmail.com
    ============================================================ */
 :root{
   /* Paleta */
@@ -93,6 +101,7 @@ a{color:inherit;text-decoration:none}
 svg{display:block}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:var(--r-sm)}
 .wrap{width:min(100% - 32px,var(--measure));margin-inline:auto}
+section[id]{scroll-margin-top:84px}
 .sr-only{
   position:absolute;width:1px;height:1px;padding:0;margin:-1px;
   overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
@@ -130,7 +139,11 @@ svg{display:block}
 }
 .btn--ghost{background:transparent;color:var(--text);border-color:var(--line-strong)}
 .btn--ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
-.btn--ghost .icon{flex:none;width:18px;height:18px}
+.btn .icon{
+  flex:none;width:18px;height:18px;
+  fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;
+}
 .btn .arrow{font-family:var(--font-sans);letter-spacing:0}
 
 @keyframes halo{
@@ -222,7 +235,8 @@ svg{display:block}
 .gear__metal{fill:var(--accent)}
 .gear__void{fill:var(--carbon)}
 .stage__gear-gif,.gear--main{filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}
-.gear--main,.stage__animation-opt-in{display:none}
+/* El GIF ya incluye el satélite: el SVG solo se muestra como fallback (movimiento reducido / impresión) */
+.gear--main,.gear--sat,.stage__animation-opt-in{display:none}
 .stage__animation-opt-in{margin-top:var(--sp-3)}
 .gear--sat{
   position:absolute;right:2%;bottom:4%;
@@ -271,7 +285,7 @@ svg{display:block}
 }
 .card__icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .card__num{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.2em;color:var(--muted)}
-.card__text{color:var(--text);font-size:1.03rem;line-height:1.5}
+.card__text{margin-top:var(--sp-2);color:var(--text);font-size:1.03rem;line-height:1.5}
 
 /* Bloque destacado */
 .highlight{
@@ -361,6 +375,85 @@ svg{display:block}
 }
 .video__alt:hover{color:var(--text);border-color:var(--accent)}
 
+/* ============================================================
+   EXTRAS INDUSTRIALES — misma paleta, sin dependencias externas
+   ============================================================ */
+
+/* Banda de especificaciones: corta la respiracion entre el hero y el resto */
+.specbar{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 1px,transparent 1px 10px),
+    linear-gradient(180deg,var(--surface2),var(--carbon));
+}
+.specbar__inner{display:grid;gap:var(--sp-4);padding:var(--sp-6) 0}
+@media (min-width:760px){
+  .specbar__inner{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-8)}
+}
+.spec{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);font-family:var(--font-mono)}
+.spec__k{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.spec__v{font-size:.95rem;letter-spacing:.06em;color:var(--text)}
+.spec + .spec{border-top:1px dashed var(--line);padding-top:var(--sp-4)}
+@media (min-width:760px){
+  .spec + .spec{border-top:0;padding-top:0;border-left:1px dashed var(--line);padding-left:var(--sp-8)}
+}
+
+/* Seccion con textura: ritmo vertical sin salirse de la paleta */
+.section--textured{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.014) 0 1px,transparent 1px 9px),
+    linear-gradient(180deg,rgba(255,255,255,.03),transparent 55%);
+}
+
+/* Tarjetas: categoria + titular, no solo un parrafo */
+.card__label{
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--dim);margin-bottom:var(--sp-2);
+}
+.card__title{font-size:1.08rem;line-height:1.4;font-weight:600;letter-spacing:.01em}
+
+/* Chips / badges */
+.chips{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-5)}
+.chip{
+  display:inline-flex;align-items:center;gap:var(--sp-2);min-height:28px;
+  padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--white-04);
+  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);
+}
+.chip--accent{border-color:var(--accent-24);background:var(--accent-12);color:var(--accent)}
+
+/* Boton compacto (pie de pagina) */
+.btn--sm{min-height:44px;padding:10px 16px;font-size:.8rem}
+.icon-handset{stroke-width:2.6}
+
+/* Pasos: conector entre tarjetas, solo en escritorio */
+@media (min-width:860px){
+  .step:not(:last-child)::after{
+    content:"";position:absolute;top:50%;right:calc(-1 * var(--sp-4) - 1px);
+    width:var(--sp-4);height:1px;background:var(--line-strong);
+  }
+}
+
+/* CTA fijo en movimiento movil: la accion siempre a un toque */
+.mobile-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;
+  padding:var(--sp-3) var(--sp-3) max(var(--sp-3),env(safe-area-inset-bottom));
+  background:var(--carbon-88);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+}
+.mobile-cta__row{display:grid;grid-template-columns:1.35fr 1fr;gap:var(--sp-2)}
+.mobile-cta .btn{width:100%;padding:12px 10px;font-size:.76rem;letter-spacing:.05em}
+@media (max-width:760px){
+  .mobile-cta{display:block}
+  .footer{padding-bottom:104px}
+}
+
 /* Pie */
 .footer{
   border-top:1px solid var(--line);
@@ -389,6 +482,7 @@ svg{display:block}
   color:var(--muted);font-family:var(--font-mono);font-size:.76rem;letter-spacing:.12em;
   text-transform:uppercase;
 }
+.footer__cta{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-6)}
 
 /* ============================================================
    REVELADO AL SCROLL (progresivo: sin JS = contenido visible)
@@ -414,9 +508,11 @@ svg{display:block}
   .js .reveal{opacity:1 !important;transform:none !important}
   .stage__gear-gif{display:none}
   .gear--main{display:block;animation:none !important}
+  .gear--sat{display:block;animation:none !important}
   .stage__animation-opt-in{display:inline-flex}
   html[data-animacion="1"] .stage__gear-gif{display:block}
   html[data-animacion="1"] .gear--main{display:none}
+  html[data-animacion="1"] .gear--sat{display:none}
   html[data-animacion="1"] .stage__animation-opt-in{display:none}
 }
 
@@ -435,12 +531,17 @@ svg{display:block}
   .js .reveal{opacity:1 !important;transform:none !important}
   .topbar{position:static;backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;border-bottom:1px solid #B9C0C9}
   .card,.step,.notice,.highlight{break-inside:avoid;box-shadow:none;background:#fff !important;border-color:#B9C0C9 !important}
+  .section--textured,.specbar{background:#fff !important;border-color:#B9C0C9 !important}
+  .spec,.chip{border-color:#B9C0C9 !important}
+  .mobile-cta{display:none !important}
+  .footer{padding-bottom:var(--sp-16) !important}
   .card::before,.step__bar,.highlight::before,.notice__stripe{display:none}
   .btn{background:#fff !important;color:#1C1F26 !important;border:1px solid #1C1F26 !important;box-shadow:none !important}
   .btn--primary::after{display:none}
   .stage__glow,.stage__ring{display:none}
   .stage__gear-gif{display:none !important}
   .gear--main{display:block !important}
+  .gear--sat{display:block !important}
   .stage__animation-opt-in{display:none !important}
   .gear--main,.gear--sat,.brand__gear{animation:none !important}
   .video__frame,.video iframe{display:none}
@@ -503,11 +604,27 @@ svg{display:block}
           <h1 class="wordmark">Torko</h1>
           <p class="hero__lead">Tu auto no avisa, Torko sí.</p>
           <p class="hero__desc">Prueba Torko — la app para talleres de autos, motos y bicis</p>
+          <ul class="chips">
+            <li class="chip chip--accent">Android</li>
+            <li class="chip">Sin registro ni cuenta</li>
+            <li class="chip">1 hora de prueba</li>
+          </ul>
           <div class="hero__actions">
             <a class="btn btn--primary"
                href="https://github.com/Pragmox-89/prueba-torko/releases/latest/download/prueba-torko.apk"
                aria-label="Descargar la app gratis — Torko para Android">
               Descargar la app gratis <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn--ghost"
+               href="https://wa.me/51918417993"
+               aria-label="Escribir por WhatsApp al +51 918 417 993">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4.2c-4.3 0-7.8 3.1-7.8 6.9 0 1.5.5 2.9 1.4 4.1L4.7 19.6l4.5-1.2c.9.4 1.8.6 2.8.6 4.3 0 7.8-3.1 7.8-6.9s-3.5-6.9-7.8-6.9z"/>
+                <g class="icon-handset" transform="translate(7.2 7.36) scale(.4)">
+                  <path d="M6.6 3.6h3l1.4 3.6-2 1.4a10 10 0 0 0 5.4 5.4l1.4-2 3.6 1.4v3a2 2 0 0 1-2.2 2A16.2 16.2 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/>
+                </g>
+              </svg>
+              WhatsApp
             </a>
             <a class="btn btn--ghost"
                href="#video"
@@ -563,6 +680,24 @@ svg{display:block}
       </div>
     </section>
 
+    <!-- ================= BANDA DE ESPECIFICACIONES ================= -->
+    <section class="specbar" aria-label="Datos rapidos de Prueba Torko">
+      <div class="wrap specbar__inner">
+        <p class="spec">
+          <span class="spec__k">Plataforma</span>
+          <span class="spec__v">Android &middot; APK directo</span>
+        </p>
+        <p class="spec">
+          <span class="spec__k">Instalacion</span>
+          <span class="spec__v">Sin registro ni cuenta</span>
+        </p>
+        <p class="spec">
+          <span class="spec__k">Zona</span>
+          <span class="spec__v">SJL &middot; Lima</span>
+        </p>
+      </div>
+    </section>
+
     <!-- ================= FUNCIONES ================= -->
     <section class="section" id="funciones">
       <div class="wrap">
@@ -583,7 +718,9 @@ svg{display:block}
               </span>
               <span class="card__num">01</span>
             </div>
-            <p class="card__text">Lista de clientes con búsqueda</p>
+            <p class="card__label">Clientes</p>
+            <h3 class="card__title">Lista de clientes con búsqueda</h3>
+            <p class="card__text">Busca por nombre o teléfono y entra directo a su ficha.</p>
           </article>
 
           <article class="card reveal" style="--d:60ms">
@@ -597,7 +734,9 @@ svg{display:block}
               </span>
               <span class="card__num">02</span>
             </div>
-            <p class="card__text">Vehículos con foto de referencia</p>
+            <p class="card__label">Vehículos</p>
+            <h3 class="card__title">Ficha por vehículo con foto</h3>
+            <p class="card__text">Cada vehículo con su foto de referencia y su historial.</p>
           </article>
 
           <article class="card reveal" style="--d:120ms">
@@ -609,19 +748,26 @@ svg{display:block}
               </span>
               <span class="card__num">03</span>
             </div>
-            <p class="card__text">Órdenes de reparación con qué se reparó, pieza y precio en soles</p>
+            <p class="card__label">Reparaciones</p>
+            <h3 class="card__title">Órdenes de reparación</h3>
+            <p class="card__text">Qué se reparó, qué pieza y el precio en soles.</p>
           </article>
 
           <article class="card reveal" style="--d:0ms">
             <div class="card__top">
               <span class="card__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="M6.6 3.6h3l1.4 3.6-2 1.4a10 10 0 0 0 5.4 5.4l1.4-2 3.6 1.4v3a2 2 0 0 1-2.2 2A16.2 16.2 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/>
+                  <path d="M12 4.2c-4.3 0-7.8 3.1-7.8 6.9 0 1.5.5 2.9 1.4 4.1L4.7 19.6l4.5-1.2c.9.4 1.8.6 2.8.6 4.3 0 7.8-3.1 7.8-6.9s-3.5-6.9-7.8-6.9z"/>
+                  <g class="icon-handset" transform="translate(7.2 7.36) scale(.4)">
+                    <path d="M6.6 3.6h3l1.4 3.6-2 1.4a10 10 0 0 0 5.4 5.4l1.4-2 3.6 1.4v3a2 2 0 0 1-2.2 2A16.2 16.2 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/>
+                  </g>
                 </svg>
               </span>
               <span class="card__num">04</span>
             </div>
-            <p class="card__text">Resumen de reparación por WhatsApp y llamada directa</p>
+            <p class="card__label">Contacto</p>
+            <h3 class="card__title">WhatsApp y llamada directa</h3>
+            <p class="card__text">Envía el resumen de la reparación sin copiar y pegar.</p>
           </article>
 
           <article class="card reveal" style="--d:60ms">
@@ -635,7 +781,9 @@ svg{display:block}
               </span>
               <span class="card__num">05</span>
             </div>
-            <p class="card__text">Historial de servicios por vehículo con avisos de mantenimiento por km y meses</p>
+            <p class="card__label">Mantenimiento</p>
+            <h3 class="card__title">Avisos por km y por meses</h3>
+            <p class="card__text">Para no perder la próxima revisión de cada vehículo.</p>
           </article>
 
           <article class="card reveal" style="--d:120ms">
@@ -648,7 +796,9 @@ svg{display:block}
               </span>
               <span class="card__num">06</span>
             </div>
-            <p class="card__text">Precios de repuestos en 3 niveles (Económico, Intermedio, Premium-OEM)</p>
+            <p class="card__label">Repuestos</p>
+            <h3 class="card__title">Precios en 3 niveles</h3>
+            <p class="card__text">Económico, Intermedio y Premium-OEM.</p>
           </article>
         </div>
       </div>
@@ -665,7 +815,7 @@ svg{display:block}
     </section>
 
     <!-- ================= PASOS ================= -->
-    <section class="section" id="pasos">
+    <section class="section section--textured" id="pasos">
       <div class="wrap">
         <div class="section__head reveal">
           <p class="eyebrow">Pasos</p>
@@ -675,16 +825,28 @@ svg{display:block}
           <article class="step reveal" style="--d:0ms">
             <p class="step__num">1</p>
             <p class="step__text">Descarga el APK gratis</p>
+            <ul class="chips">
+              <li class="chip chip--accent">APK</li>
+              <li class="chip">Gratis</li>
+            </ul>
             <span class="step__bar" aria-hidden="true"></span>
           </article>
           <article class="step reveal" style="--d:80ms">
             <p class="step__num">2</p>
             <p class="step__text">Instálalo en tu Android</p>
+            <ul class="chips">
+              <li class="chip">Sin cuenta</li>
+              <li class="chip">Sin servidor</li>
+            </ul>
             <span class="step__bar" aria-hidden="true"></span>
           </article>
           <article class="step reveal" style="--d:160ms">
             <p class="step__num">3</p>
-            <p class="step__text">Pruébala 1 hora con tus propios datos</p>
+            <p class="step__text">Pruébala con tus propios datos</p>
+            <ul class="chips">
+              <li class="chip chip--accent">1 hora</li>
+              <li class="chip">Límite real</li>
+            </ul>
             <span class="step__bar" aria-hidden="true"></span>
           </article>
         </div>
@@ -710,7 +872,12 @@ svg{display:block}
     <section class="section video" id="video">
       <div class="wrap">
         <div class="section__head reveal">
+          <p class="eyebrow">Videos</p>
           <h2 class="section__title">Mira Torko en funcionamiento</h2>
+          <ul class="chips">
+            <li class="chip chip--accent">TikTok</li>
+            <li class="chip">1 minuto</li>
+          </ul>
           <p class="video__note">Pulsa play para verlos aquí. Si tu navegador bloquea el reproductor, puedes abrirlos en TikTok.</p>
         </div>
         <div class="video__grid">
@@ -758,13 +925,46 @@ svg{display:block}
           <p class="footer__name">Torko</p>
           <p class="footer__role">Juan José — Pragmox Dev</p>
           <p class="footer__place">San Juan de Lurigancho · Lima, Perú</p>
+          <div class="footer__cta">
+            <a class="btn btn--primary btn--sm"
+               href="https://github.com/Pragmox-89/prueba-torko/releases/latest/download/prueba-torko.apk"
+               aria-label="Descargar la app gratis — Torko para Android">
+              Descargar APK
+            </a>
+            <a class="btn btn--ghost btn--sm"
+               href="https://wa.me/51918417993"
+               aria-label="Escribir por WhatsApp al +51 918 417 993">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4.2c-4.3 0-7.8 3.1-7.8 6.9 0 1.5.5 2.9 1.4 4.1L4.7 19.6l4.5-1.2c.9.4 1.8.6 2.8.6 4.3 0 7.8-3.1 7.8-6.9s-3.5-6.9-7.8-6.9z"/>
+                <g class="icon-handset" transform="translate(7.2 7.36) scale(.4)">
+                  <path d="M6.6 3.6h3l1.4 3.6-2 1.4a10 10 0 0 0 5.4 5.4l1.4-2 3.6 1.4v3a2 2 0 0 1-2.2 2A16.2 16.2 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/>
+                </g>
+              </svg>
+              WhatsApp
+            </a>
+            <a class="btn btn--ghost btn--sm"
+               href="https://www.tiktok.com/@pr0gr4m3r_raz/video/7714184359036620050"
+               aria-label="Ver el video principal de Torko en TikTok">
+              Ver el video
+            </a>
+          </div>
         </div>
         <div class="contact">
           <p class="contact__row">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M6.6 3.6h3l1.4 3.6-2 1.4a10 10 0 0 0 5.4 5.4l1.4-2 3.6 1.4v3a2 2 0 0 1-2.2 2A16.2 16.2 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/>
+              <path d="M12 4.2c-4.3 0-7.8 3.1-7.8 6.9 0 1.5.5 2.9 1.4 4.1L4.7 19.6l4.5-1.2c.9.4 1.8.6 2.8.6 4.3 0 7.8-3.1 7.8-6.9s-3.5-6.9-7.8-6.9z"/>
+              <g class="icon-handset" transform="translate(7.2 7.36) scale(.4)">
+                <path d="M6.6 3.6h3l1.4 3.6-2 1.4a10 10 0 0 0 5.4 5.4l1.4-2 3.6 1.4v3a2 2 0 0 1-2.2 2A16.2 16.2 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/>
+              </g>
             </svg>
             <span>WhatsApp</span>
+            <a href="https://wa.me/51918417993" aria-label="Escribir por WhatsApp al +51 918 417 993">+51 918 417 993</a>
+          </p>
+          <p class="contact__row">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6.6 3.6h3l1.4 3.6-2 1.4a10 10 0 0 0 5.4 5.4l1.4-2 3.6 1.4v3a2 2 0 0 1-2.2 2A16.2 16.2 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/>
+            </svg>
+            <span>Llamar</span>
             <a href="tel:+51918417993" aria-label="Llamar al +51 918 417 993">+51 918 417 993</a>
           </p>
           <p class="contact__row">
@@ -772,6 +972,7 @@ svg{display:block}
               <rect x="3" y="5.5" width="18" height="13" rx="2"/>
               <path d="m4 7 8 6 8-6"/>
             </svg>
+            <span>Correo</span>
             <a href="mailto:Pragmox.89@gmail.com">Pragmox.89@gmail.com</a>
           </p>
         </div>
@@ -779,6 +980,28 @@ svg{display:block}
       <p class="footer__note">Prueba Torko — la app para talleres de autos, motos y bicis</p>
     </div>
   </footer>
+
+  <!-- ================= CTA FIJO EN MOVIL ================= -->
+  <aside class="mobile-cta" aria-label="Acciones rapidas">
+    <div class="wrap mobile-cta__row">
+      <a class="btn btn--primary"
+         href="https://github.com/Pragmox-89/prueba-torko/releases/latest/download/prueba-torko.apk"
+         aria-label="Descargar la app gratis — Torko para Android">
+        Descargar APK
+      </a>
+      <a class="btn btn--ghost"
+         href="https://wa.me/51918417993"
+         aria-label="Escribir por WhatsApp al +51 918 417 993">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 4.2c-4.3 0-7.8 3.1-7.8 6.9 0 1.5.5 2.9 1.4 4.1L4.7 19.6l4.5-1.2c.9.4 1.8.6 2.8.6 4.3 0 7.8-3.1 7.8-6.9s-3.5-6.9-7.8-6.9z"/>
+          <g class="icon-handset" transform="translate(7.2 7.36) scale(.4)">
+            <path d="M6.6 3.6h3l1.4 3.6-2 1.4a10 10 0 0 0 5.4 5.4l1.4-2 3.6 1.4v3a2 2 0 0 1-2.2 2A16.2 16.2 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/>
+          </g>
+        </svg>
+        WhatsApp
+      </a>
+    </div>
+  </aside>
 
 </div>
 
